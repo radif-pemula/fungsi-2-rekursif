@@ -2,9 +2,9 @@ import java.util.Scanner;
 public class percobaan3 {
     static double hitungLaba(double saldo, int tahun) {
         if (tahun == 0) {
-            return (saldo);
+            return (saldo);  // base case
         } else {
-            return (1.11 * hitungLaba(saldo, tahun - 1));
+            return (1.11 * hitungLaba(saldo, tahun - 1));   // recursion call
         }
     }
     public static void main(String[] args) {
