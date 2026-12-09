@@ -1,21 +1,25 @@
 import java.util.Scanner;
+
 public class percobaan3 {
-    static double hitungLaba(double saldo, int tahun) {
+
+    static double hitungLaba(double saldo, int tahun, double persen) {
         if (tahun == 0) {
-            return (saldo);  // base case
+            return (saldo);
         } else {
-            return (1.11 * hitungLaba(saldo, tahun - 1));   // recursion call
+            return ((1 + persen / 100) * hitungLaba(saldo, tahun - 1, persen));
         }
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        double saldoAwal;
-        int tahun;
         System.out.print("Masukkan saldo awal: ");
-        saldoAwal = sc.nextDouble();
+        double saldoAwal = sc.nextDouble();
+        System.out.print("Masukkan persentase laba (%): ");
+        double persen = sc.nextDouble();
         System.out.print("Masukkan jumlah tahun: ");
-        tahun = sc.nextInt();
+        int tahun = sc.nextInt();
+
         System.out.println("Saldo setelah " + tahun + " tahun: ");
-        System.out.println(hitungLaba(saldoAwal, tahun));
+        System.out.println(hitungLaba(saldoAwal, tahun, persen));
     }
 }
